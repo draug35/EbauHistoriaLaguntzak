@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="eu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EBAU Historia Dashboarda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main class="container">
+      <header class="hero card">
+        <p class="eyebrow">EBAU prestaketa · Historia</p>
+        <h1>EBAU Historia Dashboarda</h1>
+        <p class="hero-text">
+          Kontsulta azkarra, kronologia argia eta kontzeptu giltzarriak toki bakarrean. Eduki osoa euskaraz eta ikasleari pentsatuta.
+        </p>
+        <div class="hero-meta">
+          <span id="topicCount">0 gai</span>
+          <span id="conceptCount">0 kontzeptu</span>
+        </div>
+      </header>
+
+      <section class="controls card">
+        <label for="search">Bilatu kontzeptua edo azalpena</label>
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Adib.: 1812ko Konstituzioa, foruak, autarkia..." />
+          <button id="clearBtn" type="button">Garbitu</button>
+        </div>
+        <p id="searchStatus" aria-live="polite"></p>
+      </section>
+
+      <section class="timeline card">
+        <h2>Kronologia orokorra</h2>
+        <div id="timeline" class="timeline-track"></div>
+      </section>
+
+      <section class="topics">
+        <div id="topicsGrid" class="topics-grid"></div>
+      </section>
+    </main>
+
+    <template id="topicTemplate">
+      <article class="topic card">
+        <button class="topic-head" type="button" aria-expanded="false">
+          <div>
+            <p class="topic-index"></p>
+            <h3 class="topic-title"></h3>
+            <p class="topic-range"></p>
+          </div>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="topic-body" hidden>
+          <ul class="concept-list"></ul>
+        </div>
+      </article>
+    </template>
+
+    <template id="conceptTemplate">
+      <li class="concept-item">
+        <h4 class="concept-term"></h4>
+        <p class="concept-definition"></p>
+      </li>
+    </template>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
