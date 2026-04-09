@@ -1,0 +1,282 @@
+:root {
+  --bg: #080b1a;
+  --bg-soft: #111936;
+  --card: rgba(17, 25, 54, 0.78);
+  --text: #f7f9ff;
+  --muted: #aec0ff;
+  --accent: #72d9ff;
+  --accent-2: #9f7dff;
+  --ok: #7fffd4;
+  --border: rgba(173, 198, 255, 0.25);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 10% 10%, #12265f 0%, var(--bg) 40%), var(--bg);
+  overflow-x: hidden;
+}
+
+.container {
+  width: min(1200px, 92vw);
+  margin: 2rem auto 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  margin: 0.4rem 0 0.7rem;
+}
+
+.hero-text {
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.hero-meta span {
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  background: rgba(114, 217, 255, 0.1);
+}
+
+.controls,
+.timeline {
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.controls label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.search-wrap {
+  display: flex;
+  gap: 0.6rem;
+}
+
+#search {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(5, 8, 20, 0.55);
+  color: var(--text);
+}
+
+#clearBtn {
+  border: 1px solid var(--accent);
+  background: rgba(114, 217, 255, 0.12);
+  color: var(--text);
+  border-radius: 0.7rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+#searchStatus {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.timeline h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.2rem;
+}
+
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+}
+
+.time-pill {
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  padding: 0.7rem;
+  background: rgba(159, 125, 255, 0.12);
+}
+
+.time-pill p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.time-pill strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.topic {
+  overflow: hidden;
+}
+
+.topic-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+
+.topic-index {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.topic-title {
+  margin: 0.3rem 0;
+  font-size: 1.05rem;
+}
+
+.topic-range {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chevron {
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.topic-head[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.topic-body {
+  border-top: 1px solid var(--border);
+  padding: 0.9rem 1rem 1rem;
+  max-height: 500px;
+  overflow: auto;
+}
+
+.concept-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.concept-item h4 {
+  margin: 0;
+  color: var(--ok);
+  font-size: 0.92rem;
+}
+
+.concept-item p {
+  margin: 0.25rem 0 0;
+  color: #e8eeff;
+  font-size: 0.89rem;
+  line-height: 1.42;
+}
+
+.hidden-by-search {
+  display: none !important;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(35px);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orb-1 {
+  width: 260px;
+  height: 260px;
+  background: #00d3ff;
+  top: -60px;
+  right: -30px;
+}
+
+.orb-2 {
+  width: 340px;
+  height: 340px;
+  background: #a874ff;
+  bottom: 20vh;
+  left: -80px;
+}
+
+.orb-3 {
+  width: 220px;
+  height: 220px;
+  background: #66ffc7;
+  bottom: -50px;
+  right: 20vw;
+}
+
+@media (max-width: 700px) {
+  .container {
+    width: min(1200px, 95vw);
+  }
+
+  .hero,
+  .controls,
+  .timeline {
+    padding: 1rem;
+  }
+
+  .search-wrap {
+    flex-direction: column;
+  }
+}
